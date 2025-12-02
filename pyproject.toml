@@ -1,10 +1,14 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
 [project]
-name = "laravel-mcp-companion"
+name = "iflow-mcp_laravel-mcp-companion"
 version = "0.7.22"
 description = "A Laravel developer's MCP companion. Get the absolute best advice, recommendations, and up-to-date documentation for the entire Laravel ecosystem."
 authors = [{name = "Brian Irish", email = "irishb@gmail.com"}]
 readme = "README.md"
-license = {file = "LICENSE"}
+license = "MIT"
 requires-python = ">=3.12"
 dependencies = [
     "uvicorn>=0.30.0",
@@ -15,7 +19,6 @@ classifiers = [
     "Development Status :: 4 - Beta",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.12",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Topic :: Software Development :: Documentation",
     "Topic :: Software Development :: Libraries :: Python Modules"
@@ -24,6 +27,12 @@ classifiers = [
 [project.urls]
 Repository = "https://github.com/brianirish/laravel-mcp-companion"
 Issues = "https://github.com/brianirish/laravel-mcp-companion/issues"
+
+[project.scripts]
+iflow-mcp_laravel-mcp-companion = "laravel_mcp_companion:main"
+
+[tool.setuptools]
+py-modules = ["laravel_mcp_companion", "docs_updater", "shutdown_handler", "mcp_tools"]
 
 [tool.pytest.ini_options]
 minversion = "6.0"
